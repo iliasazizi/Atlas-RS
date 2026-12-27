@@ -1,0 +1,16 @@
+{
+  "locale": "us",
+  "products": 482105,
+  "train_queries_dropped_as_leaks": 0,
+  "queries": {
+    "test": 8956,
+    "train": 18800,
+    "valid": 2088
+  },
+  "judgments": {
+    "train": 377744,
+    "test": 181701,
+    "valid": 41909
+  },
+  "test_products_seen_in_train": 0.1975
+}

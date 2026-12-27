@@ -1,0 +1,1000 @@
+{
+ "retrieval": {
+  "bm25": [
+   0.5284685967796798,
+   0.5207939922651017,
+   0.5361202498283101
+  ],
+  "dense_base": [
+   0.47302655220297923,
+   0.4657843341578542,
+   0.480372214295605
+  ],
+  "dense_hard": [
+   0.46242453981065534,
+   0.45521248081588167,
+   0.46994061739625737
+  ],
+  "hybrid_rrf": [
+   0.5504073374403955,
+   0.5431911330137408,
+   0.558020244504789
+  ],
+  "dense_hard_mrl": [
+   0.44564829651240495,
+   0.4381725390262425,
+   0.4532248793265689
+  ],
+  "dense_hard_qat": [
+   0.46277261894361504,
+   0.45533284899959536,
+   0.47046367705393394
+  ]
+ },
+ "ann": [
+  {
+   "variant": "base",
+   "config": "exact",
+   "bytes": 1024,
+   "overlap_exact": 1.0,
+   "product_recall": 0.4626769432529957
+  },
+  {
+   "variant": "base",
+   "config": "binary_scan",
+   "bytes": 32,
+   "overlap_exact": 0.63897,
+   "product_recall": 0.41674107178711095
+  },
+  {
+   "variant": "base",
+   "config": "binary_scan+rerank1000",
+   "bytes": 32,
+   "overlap_exact": 0.97419,
+   "product_recall": 0.4615998119340222
+  },
+  {
+   "variant": "base",
+   "config": "float32",
+   "bytes": 1024,
+   "overlap_exact": 0.9119400000000001,
+   "product_recall": 0.45521075791907895,
+   "ef": 100,
+   "ndis": 2314.67,
+   "ms": 0.4154491424560547,
+   "build_s": 213
+  },
+  {
+   "variant": "base",
+   "config": "float32",
+   "bytes": 1024,
+   "overlap_exact": 0.95321,
+   "product_recall": 0.4581099763256906,
+   "ef": 200,
+   "ndis": 4026.52,
+   "ms": 0.693596601486206,
+   "build_s": 213
+  },
+  {
+   "variant": "base",
+   "config": "float32",
+   "bytes": 1024,
+   "overlap_exact": 0.9755600000000001,
+   "product_recall": 0.45986965387083933,
+   "ef": 400,
+   "ndis": 7273.4425,
+   "ms": 1.302136778831482,
+   "build_s": 213
+  },
+  {
+   "variant": "base",
+   "config": "float32",
+   "bytes": 1024,
+   "overlap_exact": 0.988345,
+   "product_recall": 0.46081762053910397,
+   "ef": 800,
+   "ndis": 13433.4885,
+   "ms": 2.584578514099121,
+   "build_s": 213
+  },
+  {
+   "variant": "base",
+   "config": "sq8",
+   "bytes": 256,
+   "overlap_exact": 0.9103900000000001,
+   "product_recall": 0.4536395791313402,
+   "ef": 100,
+   "ndis": 2310.849,
+   "ms": 0.34662342071533203,
+   "build_s": 150
+  },
+  {
+   "variant": "base",
+   "config": "sq8",
+   "bytes": 256,
+   "overlap_exact": 0.949525,
+   "product_recall": 0.4574564999548352,
+   "ef": 200,
+   "ndis": 4021.415,
+   "ms": 0.5239733457565308,
+   "build_s": 150
+  },
+  {
+   "variant": "base",
+   "config": "sq8",
+   "bytes": 256,
+   "overlap_exact": 0.9712050000000002,
+   "product_recall": 0.459362629595605,
+   "ef": 400,
+   "ndis": 7267.399,
+   "ms": 0.9770983457565308,
+   "build_s": 150
+  },
+  {
+   "variant": "base",
+   "config": "sq8",
+   "bytes": 256,
+   "overlap_exact": 0.98345,
+   "product_recall": 0.4604758115525369,
+   "ef": 800,
+   "ndis": 13432.2825,
+   "ms": 1.8703662157058716,
+   "build_s": 150
+  },
+  {
+   "variant": "base",
+   "config": "sq4",
+   "bytes": 128,
+   "overlap_exact": 0.8575499999999999,
+   "product_recall": 0.45440951368082716,
+   "ef": 100,
+   "ndis": 2331.5495,
+   "ms": 0.41757869720458984,
+   "build_s": 164
+  },
+  {
+   "variant": "base",
+   "config": "sq4",
+   "bytes": 128,
+   "overlap_exact": 0.8828299999999999,
+   "product_recall": 0.4566420174915338,
+   "ef": 200,
+   "ndis": 4059.823,
+   "ms": 0.6605856418609619,
+   "build_s": 164
+  },
+  {
+   "variant": "base",
+   "config": "sq4",
+   "bytes": 128,
+   "overlap_exact": 0.89642,
+   "product_recall": 0.4598699156534942,
+   "ef": 400,
+   "ndis": 7328.87,
+   "ms": 1.1041309833526611,
+   "build_s": 164
+  },
+  {
+   "variant": "base",
+   "config": "sq4",
+   "bytes": 128,
+   "overlap_exact": 0.90255,
+   "product_recall": 0.46168061935128274,
+   "ef": 800,
+   "ndis": 13537.3855,
+   "ms": 2.5725839138031006,
+   "build_s": 164
+  },
+  {
+   "variant": "hard",
+   "config": "exact",
+   "bytes": 1024,
+   "overlap_exact": 1.0,
+   "product_recall": 0.4523540546126187
+  },
+  {
+   "variant": "hard",
+   "config": "binary_scan",
+   "bytes": 32,
+   "overlap_exact": 0.62503,
+   "product_recall": 0.4079171548673359
+  },
+  {
+   "variant": "hard",
+   "config": "binary_scan+rerank1000",
+   "bytes": 32,
+   "overlap_exact": 0.972745,
+   "product_recall": 0.44953779723648235
+  },
+  {
+   "variant": "hard",
+   "config": "float32",
+   "bytes": 1024,
+   "overlap_exact": 0.9017350000000001,
+   "product_recall": 0.442749317857884,
+   "ef": 100,
+   "ndis": 2485.1345,
+   "ms": 0.46563994884490967,
+   "build_s": 231
+  },
+  {
+   "variant": "hard",
+   "config": "float32",
+   "bytes": 1024,
+   "overlap_exact": 0.9490850000000001,
+   "product_recall": 0.4471393913087877,
+   "ef": 200,
+   "ndis": 4373.045,
+   "ms": 0.7706974744796753,
+   "build_s": 231
+  },
+  {
+   "variant": "hard",
+   "config": "float32",
+   "bytes": 1024,
+   "overlap_exact": 0.9749050000000001,
+   "product_recall": 0.450542670984352,
+   "ef": 400,
+   "ndis": 7948.562,
+   "ms": 1.6851054430007935,
+   "build_s": 231
+  },
+  {
+   "variant": "hard",
+   "config": "float32",
+   "bytes": 1024,
+   "overlap_exact": 0.9887650000000001,
+   "product_recall": 0.450630186030484,
+   "ef": 800,
+   "ndis": 14667.985,
+   "ms": 3.4722135066986084,
+   "build_s": 231
+  },
+  {
+   "variant": "hard",
+   "config": "sq8",
+   "bytes": 256,
+   "overlap_exact": 0.9016649999999999,
+   "product_recall": 0.44372623211158807,
+   "ef": 100,
+   "ndis": 2487.148,
+   "ms": 0.3004341125488281,
+   "build_s": 149
+  },
+  {
+   "variant": "hard",
+   "config": "sq8",
+   "bytes": 256,
+   "overlap_exact": 0.9464250000000001,
+   "product_recall": 0.44715525387263566,
+   "ef": 200,
+   "ndis": 4372.2495,
+   "ms": 0.5403764247894287,
+   "build_s": 149
+  },
+  {
+   "variant": "hard",
+   "config": "sq8",
+   "bytes": 256,
+   "overlap_exact": 0.9709850000000001,
+   "product_recall": 0.44907324813639454,
+   "ef": 400,
+   "ndis": 7943.5665,
+   "ms": 1.0085923671722412,
+   "build_s": 149
+  },
+  {
+   "variant": "hard",
+   "config": "sq8",
+   "bytes": 256,
+   "overlap_exact": 0.9838600000000002,
+   "product_recall": 0.450008882723804,
+   "ef": 800,
+   "ndis": 14659.7405,
+   "ms": 2.022251605987549,
+   "build_s": 149
+  },
+  {
+   "variant": "hard",
+   "config": "sq4",
+   "bytes": 128,
+   "overlap_exact": 0.848605,
+   "product_recall": 0.4405041632710657,
+   "ef": 100,
+   "ndis": 2501.4495,
+   "ms": 0.33283841609954834,
+   "build_s": 164
+  },
+  {
+   "variant": "hard",
+   "config": "sq4",
+   "bytes": 128,
+   "overlap_exact": 0.8780950000000001,
+   "product_recall": 0.44528516575810506,
+   "ef": 200,
+   "ndis": 4399.648,
+   "ms": 0.6047734022140503,
+   "build_s": 164
+  },
+  {
+   "variant": "hard",
+   "config": "sq4",
+   "bytes": 128,
+   "overlap_exact": 0.892915,
+   "product_recall": 0.44570372788036283,
+   "ef": 400,
+   "ndis": 7994.8765,
+   "ms": 1.15287446975708,
+   "build_s": 164
+  },
+  {
+   "variant": "hard",
+   "config": "sq4",
+   "bytes": 128,
+   "overlap_exact": 0.8997200000000001,
+   "product_recall": 0.4476681321793361,
+   "ef": 800,
+   "ndis": 14759.1465,
+   "ms": 2.2930272817611694,
+   "build_s": 164
+  },
+  {
+   "variant": "hard",
+   "config": "dim64_float32",
+   "bytes": 256,
+   "overlap_exact": 0.357,
+   "product_recall": 0.30332081807866607,
+   "ef": 100,
+   "ndis": 3491.645,
+   "ms": 0.2904651165008545,
+   "build_s": 153
+  },
+  {
+   "variant": "hard",
+   "config": "dim64_float32",
+   "bytes": 256,
+   "overlap_exact": 0.35340999999999995,
+   "product_recall": 0.304068984200732,
+   "ef": 200,
+   "ndis": 6380.031,
+   "ms": 0.5536788702011108,
+   "build_s": 153
+  },
+  {
+   "variant": "hard",
+   "config": "dim64_float32",
+   "bytes": 256,
+   "overlap_exact": 0.35192,
+   "product_recall": 0.30452921738081873,
+   "ef": 400,
+   "ndis": 11744.234,
+   "ms": 1.0958399772644043,
+   "build_s": 153
+  },
+  {
+   "variant": "hard",
+   "config": "dim64_float32",
+   "bytes": 256,
+   "overlap_exact": 0.3514300000000001,
+   "product_recall": 0.30499909195069336,
+   "ef": 800,
+   "ndis": 21413.5955,
+   "ms": 2.5764118432998657,
+   "build_s": 153
+  },
+  {
+   "variant": "hard",
+   "config": "dim64_sq8",
+   "bytes": 64,
+   "overlap_exact": 0.356645,
+   "product_recall": 0.3039903087481041,
+   "ef": 100,
+   "ndis": 3495.1715,
+   "ms": 0.1608062982559204,
+   "build_s": 89
+  },
+  {
+   "variant": "hard",
+   "config": "dim64_sq8",
+   "bytes": 64,
+   "overlap_exact": 0.35335500000000003,
+   "product_recall": 0.30396208689465365,
+   "ef": 200,
+   "ndis": 6375.5075,
+   "ms": 0.31133878231048584,
+   "build_s": 89
+  },
+  {
+   "variant": "hard",
+   "config": "dim64_sq8",
+   "bytes": 64,
+   "overlap_exact": 0.35189,
+   "product_recall": 0.3052533231817724,
+   "ef": 400,
+   "ndis": 11738.239,
+   "ms": 0.6354067325592041,
+   "build_s": 89
+  },
+  {
+   "variant": "hard",
+   "config": "dim64_sq8",
+   "bytes": 64,
+   "overlap_exact": 0.35140499999999997,
+   "product_recall": 0.30485436474146105,
+   "ef": 800,
+   "ndis": 21401.2885,
+   "ms": 1.4878783226013184,
+   "build_s": 89
+  },
+  {
+   "variant": "hard_mrl",
+   "config": "exact",
+   "bytes": 1024,
+   "overlap_exact": 1.0,
+   "product_recall": 0.44001407790097025
+  },
+  {
+   "variant": "hard_mrl",
+   "config": "binary_scan",
+   "bytes": 32,
+   "overlap_exact": 0.6109600000000001,
+   "product_recall": 0.40263997861910567
+  },
+  {
+   "variant": "hard_mrl",
+   "config": "binary_scan+rerank1000",
+   "bytes": 32,
+   "overlap_exact": 0.9671850000000001,
+   "product_recall": 0.4402019251884866
+  },
+  {
+   "variant": "hard_mrl",
+   "config": "float32",
+   "bytes": 1024,
+   "overlap_exact": 0.9097750000000001,
+   "product_recall": 0.43700118810840943,
+   "ef": 100,
+   "ndis": 2329.6505,
+   "ms": 0.3404815196990967,
+   "build_s": 147
+  },
+  {
+   "variant": "hard_mrl",
+   "config": "float32",
+   "bytes": 1024,
+   "overlap_exact": 0.9550150000000001,
+   "product_recall": 0.4362456306311144,
+   "ef": 200,
+   "ndis": 4082.7745,
+   "ms": 0.6183465719223022,
+   "build_s": 147
+  },
+  {
+   "variant": "hard_mrl",
+   "config": "float32",
+   "bytes": 1024,
+   "overlap_exact": 0.979265,
+   "product_recall": 0.4382955518551861,
+   "ef": 400,
+   "ndis": 7380.087,
+   "ms": 1.168802261352539,
+   "build_s": 147
+  },
+  {
+   "variant": "hard_mrl",
+   "config": "float32",
+   "bytes": 1024,
+   "overlap_exact": 0.9916849999999999,
+   "product_recall": 0.4381612139708482,
+   "ef": 800,
+   "ndis": 13538.556,
+   "ms": 2.3956961631774902,
+   "build_s": 147
+  },
+  {
+   "variant": "hard_mrl",
+   "config": "sq8",
+   "bytes": 256,
+   "overlap_exact": 0.9081100000000001,
+   "product_recall": 0.4365133050938675,
+   "ef": 100,
+   "ndis": 2330.524,
+   "ms": 0.29095983505249023,
+   "build_s": 124
+  },
+  {
+   "variant": "hard_mrl",
+   "config": "sq8",
+   "bytes": 256,
+   "overlap_exact": 0.9511300000000001,
+   "product_recall": 0.43682632590590176,
+   "ef": 200,
+   "ndis": 4079.64,
+   "ms": 0.5113176107406616,
+   "build_s": 124
+  },
+  {
+   "variant": "hard_mrl",
+   "config": "sq8",
+   "bytes": 256,
+   "overlap_exact": 0.97449,
+   "product_recall": 0.4384546496955452,
+   "ef": 400,
+   "ndis": 7378.858,
+   "ms": 0.977392315864563,
+   "build_s": 124
+  },
+  {
+   "variant": "hard_mrl",
+   "config": "sq8",
+   "bytes": 256,
+   "overlap_exact": 0.9854800000000001,
+   "product_recall": 0.43832808572118703,
+   "ef": 800,
+   "ndis": 13526.533,
+   "ms": 1.9367210865020752,
+   "build_s": 124
+  },
+  {
+   "variant": "hard_mrl",
+   "config": "sq4",
+   "bytes": 128,
+   "overlap_exact": 0.8422050000000001,
+   "product_recall": 0.43061370072813177,
+   "ef": 100,
+   "ndis": 2344.2745,
+   "ms": 0.303178071975708,
+   "build_s": 139
+  },
+  {
+   "variant": "hard_mrl",
+   "config": "sq4",
+   "bytes": 128,
+   "overlap_exact": 0.8674,
+   "product_recall": 0.43239031743535805,
+   "ef": 200,
+   "ndis": 4108.0125,
+   "ms": 0.5093117952346802,
+   "build_s": 139
+  },
+  {
+   "variant": "hard_mrl",
+   "config": "sq4",
+   "bytes": 128,
+   "overlap_exact": 0.87908,
+   "product_recall": 0.43288325751534845,
+   "ef": 400,
+   "ndis": 7433.561,
+   "ms": 1.016175627708435,
+   "build_s": 139
+  },
+  {
+   "variant": "hard_mrl",
+   "config": "sq4",
+   "bytes": 128,
+   "overlap_exact": 0.884225,
+   "product_recall": 0.4340268707587886,
+   "ef": 800,
+   "ndis": 13635.7955,
+   "ms": 1.959058165550232,
+   "build_s": 139
+  },
+  {
+   "variant": "hard_mrl",
+   "config": "dim64_float32",
+   "bytes": 256,
+   "overlap_exact": 0.6803199999999999,
+   "product_recall": 0.3866966401736774,
+   "ef": 100,
+   "ndis": 2544.7465,
+   "ms": 0.22710037231445312,
+   "build_s": 99
+  },
+  {
+   "variant": "hard_mrl",
+   "config": "dim64_float32",
+   "bytes": 256,
+   "overlap_exact": 0.6861499999999999,
+   "product_recall": 0.3849310763475253,
+   "ef": 200,
+   "ndis": 4512.4295,
+   "ms": 0.40465009212493896,
+   "build_s": 99
+  },
+  {
+   "variant": "hard_mrl",
+   "config": "dim64_float32",
+   "bytes": 256,
+   "overlap_exact": 0.687505,
+   "product_recall": 0.3845249669696987,
+   "ef": 400,
+   "ndis": 8204.194,
+   "ms": 0.9048737287521362,
+   "build_s": 99
+  },
+  {
+   "variant": "hard_mrl",
+   "config": "dim64_float32",
+   "bytes": 256,
+   "overlap_exact": 0.6880599999999999,
+   "product_recall": 0.3842960386885805,
+   "ef": 800,
+   "ndis": 15017.736,
+   "ms": 1.8638678789138794,
+   "build_s": 99
+  },
+  {
+   "variant": "hard_mrl",
+   "config": "dim64_sq8",
+   "bytes": 64,
+   "overlap_exact": 0.6800550000000001,
+   "product_recall": 0.38531829324208455,
+   "ef": 100,
+   "ndis": 2543.335,
+   "ms": 0.15674161911010742,
+   "build_s": 86
+  },
+  {
+   "variant": "hard_mrl",
+   "config": "dim64_sq8",
+   "bytes": 64,
+   "overlap_exact": 0.6861949999999999,
+   "product_recall": 0.38534055804168,
+   "ef": 200,
+   "ndis": 4509.9505,
+   "ms": 0.277313232421875,
+   "build_s": 86
+  },
+  {
+   "variant": "hard_mrl",
+   "config": "dim64_sq8",
+   "bytes": 64,
+   "overlap_exact": 0.68747,
+   "product_recall": 0.38331838896892273,
+   "ef": 400,
+   "ndis": 8199.4605,
+   "ms": 0.5989586114883423,
+   "build_s": 86
+  },
+  {
+   "variant": "hard_mrl",
+   "config": "dim64_sq8",
+   "bytes": 64,
+   "overlap_exact": 0.6882999999999999,
+   "product_recall": 0.3837252196382534,
+   "ef": 800,
+   "ndis": 15006.8295,
+   "ms": 1.9730377197265625,
+   "build_s": 86
+  },
+  {
+   "variant": "hard_qat",
+   "config": "exact",
+   "bytes": 1024,
+   "overlap_exact": 1.0,
+   "product_recall": 0.45641168383045455
+  },
+  {
+   "variant": "hard_qat",
+   "config": "binary_scan",
+   "bytes": 32,
+   "overlap_exact": 0.6381700000000001,
+   "product_recall": 0.41491246649653635
+  },
+  {
+   "variant": "hard_qat",
+   "config": "binary_scan+rerank1000",
+   "bytes": 32,
+   "overlap_exact": 0.97622,
+   "product_recall": 0.45567318259606404
+  },
+  {
+   "variant": "hard_qat",
+   "config": "float32",
+   "bytes": 1024,
+   "overlap_exact": 0.9121900000000001,
+   "product_recall": 0.44861948287025927,
+   "ef": 100,
+   "ndis": 2376.992,
+   "ms": 0.5156110525131226,
+   "build_s": 229
+  },
+  {
+   "variant": "hard_qat",
+   "config": "float32",
+   "bytes": 1024,
+   "overlap_exact": 0.9542200000000001,
+   "product_recall": 0.45273000543687797,
+   "ef": 200,
+   "ndis": 4162.532,
+   "ms": 0.9502881765365601,
+   "build_s": 229
+  },
+  {
+   "variant": "hard_qat",
+   "config": "float32",
+   "bytes": 1024,
+   "overlap_exact": 0.977885,
+   "product_recall": 0.45399381386556764,
+   "ef": 400,
+   "ndis": 7543.3285,
+   "ms": 1.4578131437301636,
+   "build_s": 229
+  },
+  {
+   "variant": "hard_qat",
+   "config": "float32",
+   "bytes": 1024,
+   "overlap_exact": 0.99016,
+   "product_recall": 0.45466996022058576,
+   "ef": 800,
+   "ndis": 13943.19,
+   "ms": 3.5574511289596558,
+   "build_s": 229
+  },
+  {
+   "variant": "hard_qat",
+   "config": "sq8",
+   "bytes": 256,
+   "overlap_exact": 0.911385,
+   "product_recall": 0.44883362646862396,
+   "ef": 100,
+   "ndis": 2378.505,
+   "ms": 0.4148901700973511,
+   "build_s": 183
+  },
+  {
+   "variant": "hard_qat",
+   "config": "sq8",
+   "bytes": 256,
+   "overlap_exact": 0.9514250000000001,
+   "product_recall": 0.45325673451496573,
+   "ef": 200,
+   "ndis": 4163.439,
+   "ms": 0.7355356216430664,
+   "build_s": 183
+  },
+  {
+   "variant": "hard_qat",
+   "config": "sq8",
+   "bytes": 256,
+   "overlap_exact": 0.974365,
+   "product_recall": 0.45394514540962666,
+   "ef": 400,
+   "ndis": 7541.593,
+   "ms": 1.4154785871505737,
+   "build_s": 183
+  },
+  {
+   "variant": "hard_qat",
+   "config": "sq8",
+   "bytes": 256,
+   "overlap_exact": 0.9856800000000001,
+   "product_recall": 0.45488234576177566,
+   "ef": 800,
+   "ndis": 13936.554,
+   "ms": 2.74190616607666,
+   "build_s": 183
+  },
+  {
+   "variant": "hard_qat",
+   "config": "sq4",
+   "bytes": 128,
+   "overlap_exact": 0.8590049999999999,
+   "product_recall": 0.44555702302485917,
+   "ef": 100,
+   "ndis": 2394.5315,
+   "ms": 0.4276684522628784,
+   "build_s": 168
+  },
+  {
+   "variant": "hard_qat",
+   "config": "sq4",
+   "bytes": 128,
+   "overlap_exact": 0.88427,
+   "product_recall": 0.44887084951514095,
+   "ef": 200,
+   "ndis": 4187.8125,
+   "ms": 0.5077416896820068,
+   "build_s": 168
+  },
+  {
+   "variant": "hard_qat",
+   "config": "sq4",
+   "bytes": 128,
+   "overlap_exact": 0.89704,
+   "product_recall": 0.4507921416073599,
+   "ef": 400,
+   "ndis": 7592.9785,
+   "ms": 0.9058163166046143,
+   "build_s": 168
+  },
+  {
+   "variant": "hard_qat",
+   "config": "sq4",
+   "bytes": 128,
+   "overlap_exact": 0.9026900000000001,
+   "product_recall": 0.45117173226057955,
+   "ef": 800,
+   "ndis": 14040.5475,
+   "ms": 1.9483528137207031,
+   "build_s": 168
+  },
+  {
+   "variant": "base",
+   "config": "pq32",
+   "bytes": 32,
+   "overlap_exact": 0.582405,
+   "product_recall": 0.36634753144448035,
+   "ef": 100,
+   "ndis": 980.637,
+   "ms": 0.1378309726715088,
+   "build_s": 66
+  },
+  {
+   "variant": "base",
+   "config": "pq32",
+   "bytes": 32,
+   "overlap_exact": 0.614515,
+   "product_recall": 0.3817906338239466,
+   "ef": 200,
+   "ndis": 1595.2245,
+   "ms": 0.2592262029647827,
+   "build_s": 66
+  },
+  {
+   "variant": "base",
+   "config": "pq32",
+   "bytes": 32,
+   "overlap_exact": 0.6286949999999999,
+   "product_recall": 0.3902390826425646,
+   "ef": 400,
+   "ndis": 2699.6135,
+   "ms": 0.45226144790649414,
+   "build_s": 66
+  },
+  {
+   "variant": "base",
+   "config": "pq32",
+   "bytes": 32,
+   "overlap_exact": 0.64028,
+   "product_recall": 0.40122566463907017,
+   "ef": 800,
+   "ndis": 4831.11,
+   "ms": 0.9587360620498657,
+   "build_s": 66
+  },
+  {
+   "variant": "hard",
+   "config": "pq32",
+   "bytes": 32,
+   "overlap_exact": 0.5672999999999999,
+   "product_recall": 0.3533282296699215,
+   "ef": 100,
+   "ndis": 1044.502,
+   "ms": 0.1800537109375,
+   "build_s": 80
+  },
+  {
+   "variant": "hard",
+   "config": "pq32",
+   "bytes": 32,
+   "overlap_exact": 0.602115,
+   "product_recall": 0.36868540694366925,
+   "ef": 200,
+   "ndis": 1699.3525,
+   "ms": 0.29303836822509766,
+   "build_s": 80
+  },
+  {
+   "variant": "hard",
+   "config": "pq32",
+   "bytes": 32,
+   "overlap_exact": 0.619595,
+   "product_recall": 0.3836863467654738,
+   "ef": 400,
+   "ndis": 2907.6395,
+   "ms": 0.6119221448898315,
+   "build_s": 80
+  },
+  {
+   "variant": "hard",
+   "config": "pq32",
+   "bytes": 32,
+   "overlap_exact": 0.62903,
+   "product_recall": 0.39147805228795524,
+   "ef": 800,
+   "ndis": 5197.5605,
+   "ms": 1.2217962741851807,
+   "build_s": 80
+  },
+  {
+   "variant": "hard_mrl",
+   "config": "pq32",
+   "bytes": 32,
+   "overlap_exact": 0.56974,
+   "product_recall": 0.36114021072912883,
+   "ef": 100,
+   "ndis": 1086.6295,
+   "ms": 0.17220735549926758,
+   "build_s": 80
+  },
+  {
+   "variant": "hard_mrl",
+   "config": "pq32",
+   "bytes": 32,
+   "overlap_exact": 0.5857100000000001,
+   "product_recall": 0.36990891142702037,
+   "ef": 200,
+   "ndis": 1793.8295,
+   "ms": 0.2609356641769409,
+   "build_s": 80
+  },
+  {
+   "variant": "hard_mrl",
+   "config": "pq32",
+   "bytes": 32,
+   "overlap_exact": 0.5934149999999999,
+   "product_recall": 0.376476596419553,
+   "ef": 400,
+   "ndis": 3119.747,
+   "ms": 0.48243093490600586,
+   "build_s": 80
+  },
+  {
+   "variant": "hard_mrl",
+   "config": "pq32",
+   "bytes": 32,
+   "overlap_exact": 0.598775,
+   "product_recall": 0.3815651774945663,
+   "ef": 800,
+   "ndis": 5639.688,
+   "ms": 1.0396934747695923,
+   "build_s": 80
+  },
+  {
+   "variant": "hard_qat",
+   "config": "pq32",
+   "bytes": 32,
+   "overlap_exact": 0.5919300000000001,
+   "product_recall": 0.3656503075560346,
+   "ef": 100,
+   "ndis": 1022.9205,
+   "ms": 0.20393836498260498,
+   "build_s": 87
+  },
+  {
+   "variant": "hard_qat",
+   "config": "pq32",
+   "bytes": 32,
+   "overlap_exact": 0.6224449999999999,
+   "product_recall": 0.38010140330522485,
+   "ef": 200,
+   "ndis": 1666.9385,
+   "ms": 0.3234513998031616,
+   "build_s": 87
+  },
+  {
+   "variant": "hard_qat",
+   "config": "pq32",
+   "bytes": 32,
+   "overlap_exact": 0.6379849999999999,
+   "product_recall": 0.3881951768669184,
+   "ef": 400,
+   "ndis": 2853.839,
+   "ms": 0.6024925708770752,
+   "build_s": 87
+  },
+  {
+   "variant": "hard_qat",
+   "config": "pq32",
+   "bytes": 32,
+   "overlap_exact": 0.64661,
+   "product_recall": 0.3980427310549031,
+   "ef": 800,
+   "ndis": 5110.898,
+   "ms": 1.2177728414535522,
+   "build_s": 87
+  }
+ ]
+}

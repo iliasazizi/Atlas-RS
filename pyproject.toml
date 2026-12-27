@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "esci-ranker"
+version = "0.1.0"
+description = "Retrieval, quantized ANN search and post-trained ranking on Amazon's ESCI dataset"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Ilias Azizi" }]
+dependencies = ["numpy", "pandas", "pyarrow", "torch", "tokenizers", "faiss-cpu>=1.12", "bm25s", "lightgbm", "scikit-learn", "matplotlib"]
+
+[project.optional-dependencies]
+llm = ["transformers>=4.51", "peft", "accelerate"]
+dev = ["pytest", "ruff"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 110
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B"]
+ignore = ["B023", "B905"]
