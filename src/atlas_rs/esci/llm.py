@@ -175,8 +175,8 @@ def main():
     v = evaluate(scorer, lists(a.eval_split, a.eval_queries))
     row = dict(vars(a), ndcg=bootstrap_ci(v), train_seconds=round(seconds))
     print(json.dumps(row, indent=1))
-    WORK.mkdir(exist_ok=True)
-    with Path("results/llm_runs.jsonl").open("a") as f:
+    WORK.mkdir(parents=True, exist_ok=True)
+    with Path("results/esci/llm_runs.jsonl").open("a") as f:
         f.write(json.dumps(row) + "\n")
 
 

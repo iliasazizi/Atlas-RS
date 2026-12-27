@@ -227,7 +227,7 @@ def main():
         res["paired_vs_listwise"][k] = bootstrap_ci(v - per_query["mlp_pointwise+listwise"])
         print(f"{k:28s}", *(f"{x:.4f}" for x in res["methods"][k]), flush=True)
     res["undefined_queries"] = int(np.isnan(per_query["bm25"]).sum())
-    Path("results/ranking.json").write_text(json.dumps(res, indent=1) + "\n")
+    Path("results/esci/ranking.json").write_text(json.dumps(res, indent=1) + "\n")
 
 
 if __name__ == "__main__":

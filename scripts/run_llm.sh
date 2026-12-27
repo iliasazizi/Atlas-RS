@@ -4,7 +4,7 @@
 set -euo pipefail
 STEPS=${STEPS:-3000}
 N=${N:-500}   # validation queries per evaluation
-run() { python -m esci_ranker.llm --eval-queries "$N" "$@"; }
+run() { python -m atlas_rs.esci.llm --eval-queries "$N" "$@"; }
 run --loss none
 run --loss pointwise --steps "$STEPS" --out work/llm_pointwise
 for loss in pointwise listwise dpo grpo; do

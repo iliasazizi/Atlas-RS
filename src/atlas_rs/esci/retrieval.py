@@ -96,7 +96,7 @@ def main():
     res = {"retrieval": {}, "ann": []}
 
     if a.only:
-        res = json.loads(Path("results/retrieval.json").read_text())
+        res = json.loads(Path("results/esci/retrieval.json").read_text())
         res["ann"] = [r for r in res["ann"]
                       if not (r["config"] == a.only and r["variant"] in a.variants)]
 
@@ -157,7 +157,7 @@ def main():
                 faiss.omp_set_num_threads(os.cpu_count())
                 add(name, nbytes, found, ef=ef, ndis=faiss.cvar.hnsw_stats.ndis / n, ms=ms,
                     build_s=round(build))
-    Path("results/retrieval.json").write_text(json.dumps(res, indent=1) + "\n")
+    Path("results/esci/retrieval.json").write_text(json.dumps(res, indent=1) + "\n")
 
 
 if __name__ == "__main__":

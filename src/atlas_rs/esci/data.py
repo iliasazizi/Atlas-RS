@@ -61,8 +61,8 @@ def prepare(raw, locale="us", work=WORK):
         "judgments": ex.split.value_counts().to_dict(),
         "test_products_seen_in_train": round(len(test_p & train_p) / len(test_p), 4),
     }
-    Path("results").mkdir(exist_ok=True)
-    Path("results/data.json").write_text(json.dumps(stats, indent=2) + "\n")
+    Path("results/esci").mkdir(parents=True, exist_ok=True)
+    Path("results/esci/data.json").write_text(json.dumps(stats, indent=2) + "\n")
     print(json.dumps(stats, indent=2))
 
 

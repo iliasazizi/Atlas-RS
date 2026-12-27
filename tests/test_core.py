@@ -3,9 +3,9 @@ import itertools
 import numpy as np
 import torch
 
-from esci_ranker import losses
-from esci_ranker.data import group_ptr, in_valid
-from esci_ranker.metrics import ndcg_per_query
+from atlas_rs.esci import losses
+from atlas_rs.esci.data import group_ptr, in_valid
+from atlas_rs.esci.metrics import ndcg_per_query
 
 
 def test_ndcg_perfect_reversed_and_undefined():

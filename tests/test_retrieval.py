@@ -1,7 +1,7 @@
 import faiss
 import numpy as np
 
-from esci_ranker.retrieval import ann_configs, overlap, prefix, rerank_full
+from atlas_rs.esci.retrieval import ann_configs, overlap, prefix, rerank_full
 
 
 def test_every_graph_config_is_navigable():

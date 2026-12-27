@@ -1,0 +1,270 @@
+{
+ "profile_seconds": 6.4,
+ "plan": {
+  "id_field": "product_id",
+  "title_field": "title",
+  "price_field": null,
+  "currency": "USD",
+  "bm25": {
+   "title": 3.0,
+   "brand": 2.0,
+   "color": 1.0,
+   "bullet_point": 1.0
+  },
+  "embed": [
+   "title",
+   "brand",
+   "color",
+   "bullet_point"
+  ],
+  "filters": [
+   "brand",
+   "color"
+  ],
+  "display": [
+   "brand",
+   "color"
+  ],
+  "excluded": {},
+  "model": "atlas-local",
+  "index": "rabitq-flat",
+  "rerank_factor": 10,
+  "dense_weight": 0.25,
+  "placement": [
+   {
+    "component": "similar items and recommendations",
+    "where": "server",
+    "reason": "the 1-bit bundle would be about 94 MB, over the 20 MB budget"
+   },
+   {
+    "component": "query embedding",
+    "where": "server",
+    "reason": "keeps the model and the index on the same version"
+   },
+   {
+    "component": "BM25 and hybrid ranking",
+    "where": "server",
+    "reason": "needs the full text index and must match what agents see"
+   },
+   {
+    "component": "full vectors for reranking",
+    "where": "server",
+    "reason": "247 MB as float16; only the 1-bit codes are worth sending"
+   },
+   {
+    "component": "price and stock",
+    "where": "server",
+    "reason": "they change often and must be confirmed live, even when a client shows them"
+   },
+   {
+    "component": "indexing, fine-tuning and database credentials",
+    "where": "server",
+    "reason": "needs the raw data and secrets"
+   },
+   {
+    "component": "agent interface (MCP)",
+    "where": "server",
+    "reason": "agents need one authoritative, access-controlled endpoint"
+   }
+  ],
+  "reasons": {
+   "bm25.title": "title, 17 words on average: short and specific",
+   "bm25.brand": "brand, 2 words on average: short and specific",
+   "bm25.color": "attribute, 2 words on average: short and specific",
+   "bm25.bullet_point": "bullets, 109 words on average: short and specific",
+   "model": "offline: trains on your catalogue without downloading anything",
+   "index": "an exhaustive 1-bit scan takes milliseconds at this size and has no graph or clusters to tune",
+   "finetune": "18800 labeled queries: enough to tune field weights and fine-tune"
+  },
+  "warnings": []
+ },
+ "recall@100": {
+  "BM25, title only": {
+   "recall": [
+    0.5265875452452492,
+    0.5107566957684251,
+    0.543039092265638
+   ],
+   "ms_per_query": 10.1
+  },
+  "BM25, all text in one field": {
+   "recall": [
+    0.5580951438717822,
+    0.5418966172718785,
+    0.5748268231222692
+   ]
+  },
+  "BM25, advised fields": {
+   "recall": [
+    0.5805380223290174,
+    0.5645796784835034,
+    0.5968207769766296
+   ],
+   "ms_per_query": 5.8,
+   "difference": {
+    "to": "BM25, all text in one field",
+    "ci": [
+     0.022442878457235266,
+     0.016965088977298502,
+     0.028124262236872605
+    ]
+   }
+  },
+  "dense, no labels": {
+   "recall": [
+    0.43619662282604077,
+    0.420275713291183,
+    0.45202824510545425
+   ],
+   "ms_per_query": 5.4
+  },
+  "hybrid, no labels": {
+   "recall": [
+    0.5833421240462121,
+    0.5675333886922582,
+    0.5993456434060046
+   ],
+   "ms_per_query": 34.2,
+   "difference": {
+    "to": "BM25, advised fields",
+    "ci": [
+     0.0028041017171945865,
+     -0.0004867358064273619,
+     0.0060751715640299225
+    ]
+   }
+  },
+  "BM25, tuned fields": {
+   "recall": [
+    0.5804546201154042,
+    0.5642591503444331,
+    0.5969471693271716
+   ],
+   "ms_per_query": 7.7,
+   "difference": {
+    "to": "BM25, advised fields",
+    "ci": [
+     -8.340221361332356e-05,
+     -0.0025507866331341937,
+     0.002343194350006242
+    ]
+   }
+  },
+  "dense, fine-tuned": {
+   "recall": [
+    0.48753124770949613,
+    0.47205137356440485,
+    0.5020181186531083
+   ],
+   "ms_per_query": 6.5,
+   "difference": {
+    "to": "dense, no labels",
+    "ci": [
+     0.05133462488345536,
+     0.04091171186908726,
+     0.06091755554478975
+    ]
+   }
+  },
+  "hybrid, after learning": {
+   "recall": [
+    0.6003750789157661,
+    0.5853437370456416,
+    0.6160005637795926
+   ],
+   "ms_per_query": 48.9,
+   "difference": {
+    "to": "hybrid, no labels",
+    "ci": [
+     0.01703295486955413,
+     0.0101101163057915,
+     0.02399430563084536
+    ]
+   }
+  }
+ },
+ "build": {
+  "seconds": 743,
+  "peak_memory_gb": 5.2
+ },
+ "learn": {
+  "unknown_products": 0,
+  "fields": {
+   "applied": true,
+   "weights": {
+    "title": 4.0,
+    "brand": 1.0,
+    "color": 4.0,
+    "bullet_point": 1.0
+   },
+   "held_out_queries": 1000,
+   "recall_before": 0.5751584971817408,
+   "recall_after": 0.5763889098875604,
+   "difference_ci": [
+    0.0012304127058195928,
+    -0.0023798899400149652,
+    0.004526587833344933
+   ]
+  },
+  "model": {
+   "applied": true,
+   "recall_before": 0.4224579204919577,
+   "recall_after": 0.471457582160879,
+   "difference_ci": [
+    0.04899966166892131,
+    0.03930906458925835,
+    0.05866901811032981
+   ],
+   "held_out_queries": 2000,
+   "training_queries": 16657,
+   "reason": "held-out recall improved"
+  },
+  "fusion": {
+   "dense_weight": 1.0,
+   "recall_by_weight": {
+    "0": 0.5517401938276499,
+    "0.1": 0.5565706490328186,
+    "0.25": 0.5650772824394965,
+    "0.5": 0.570035540815783,
+    "1": 0.5733595878197293,
+    "2": 0.5459148315935095
+   }
+  }
+ },
+ "learn_seconds": 538,
+ "bytes_per_product": {
+  "1-bit codes": 40.0,
+  "float16 vectors for reranking": 512.0,
+  "text index": 563.6,
+  "float32 vectors, not stored": 1024
+ },
+ "rabitq_overlap_with_exact": {
+  "1": {
+   "overlap": 0.6177999999999999,
+   "ms": 4.41
+  },
+  "2": {
+   "overlap": 0.7995,
+   "ms": 4.57
+  },
+  "5": {
+   "overlap": 0.92995,
+   "ms": 6.06
+  },
+  "10": {
+   "overlap": 0.9682,
+   "ms": 7.31
+  }
+ },
+ "client_bundle_50k": {
+  "items": 50000,
+  "mb": 7.291,
+  "fields": [
+   "id",
+   "title",
+   "brand",
+   "color"
+  ]
+ },
+ "peak_memory_gb": 6.3
+}

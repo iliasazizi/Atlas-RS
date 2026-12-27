@@ -8,7 +8,7 @@ transformers = pytest.importorskip("transformers")
 
 from tokenizers import Tokenizer, models, pre_tokenizers, trainers  # noqa: E402
 
-from esci_ranker import llm  # noqa: E402
+from atlas_rs.esci import llm  # noqa: E402
 
 DATA = [("red shoe", ["blue hat", "red shoe", "red sock"], np.array([0, 1, 0.1], "float32")),
         ("usb cable", ["usb cable", "hdmi cable", "lamp"], np.array([1, 0.1, 0], "float32"))]

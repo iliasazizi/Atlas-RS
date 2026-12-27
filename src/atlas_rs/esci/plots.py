@@ -12,7 +12,7 @@ plt.rcParams.update({"font.size": 10, "axes.spines.top": False, "axes.spines.rig
 COLOR = {"base": "#8a8f98", "hard": "#2563a8", "hard_mrl": "#c2571a", "hard_qat": "#2c8a5b"}
 LABEL = {"base": "in-batch negatives", "hard": "+ hard negatives", "hard_mrl": "+ hard, Matryoshka",
          "hard_qat": "+ hard, 1-bit aware"}
-OUT = Path("results")
+OUT = Path("results/esci")
 
 
 def ranking():
