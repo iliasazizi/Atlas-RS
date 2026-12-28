@@ -89,7 +89,7 @@ def tune_fusion(engine: Engine, data, k=100, max_queries=1000, grid=(0, 0.1, 0.2
     return {"dense_weight": engine.plan.dense_weight, "recall_by_weight": scores}
 
 
-def finetune(engine: Engine, data, k=100, epochs=4, min_queries=50, **fit):
+def finetune(engine: Engine, data, k=100, min_queries=50, max_pairs=None, **fit):
     """Fine-tune a copy of the model; swap it in only if held-out dense recall clearly improves."""
     train, truth = data["train"], data["truth"]
     n = train["query"].nunique()
@@ -97,11 +97,13 @@ def finetune(engine: Engine, data, k=100, epochs=4, min_queries=50, **fit):
         return {"applied": False, "reason": f"{n} training and {len(truth)} held-out queries are too few"}
     truth = truth.sample(min(2000, len(truth)), random_state=0)
     pos = train[train.label >= data["good"]]
+    if max_pairs and len(pos) > max_pairs:
+        pos = pos.sample(max_pairs, random_state=0)
     bad = train[train.label < data["good"]].groupby("query").row.apply(np.array).to_dict()
     docs = document(engine.items, engine.plan.embed)
     negatives = [bad.get(q, np.zeros(0, int)) for q in pos["query"]] if bad else None
     before = recall([engine.semantic(q, k)[0] for q in truth.index], truth, k)
-    model = engine.model.clone().fit(pos["query"].tolist(), docs, pos.row.tolist(), negatives, epochs=epochs, **fit)
+    model = engine.model.clone().fit(pos["query"].tolist(), docs, pos.row.tolist(), negatives, **fit)
     candidate = Engine(engine.plan, engine.items, engine.bm25, RaBitQ.build(embed_all(model, docs), engine.plan.index),
                        model, engine.covisit)
     after = recall([candidate.semantic(q, k)[0] for q in truth.index], truth, k)

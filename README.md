@@ -31,6 +31,23 @@ atlas build  "postgresql://user:pass@host/db" --table products --plan plan.json 
 
 Install the matching database driver yourself (for example `psycopg` or `pymysql`). Tests cover SQLite only.
 
+## Python
+
+```python
+from atlas_rs import Atlas
+
+shop = Atlas.build("products.csv", model="BAAI/bge-small-en-v1.5")
+shop.search("red running shoes", filters={"price": {"max": 80}})   # a DataFrame
+shop.recommend(["P123", "P456"])
+shop.evaluate(labels)              # recall of BM25, embeddings and both, with 95% intervals
+shop.learn(labels)                 # keeps only what helps on unseen queries
+shop.with_model("intfloat/multilingual-e5-small").evaluate(labels)   # compare another model
+shop.ui()                          # search page, needs `pip install gradio`
+```
+
+[`notebooks/atlas_pretrained_colab.ipynb`](notebooks/atlas_pretrained_colab.ipynb) compares pretrained models on a
+Colab GPU and fine-tunes one. The package is packed inside the notebook, so it needs no other file.
+
 ## The advisor
 
 It profiles every column (type, fill rate, distinct values, length, language) and applies documented rules:
@@ -177,7 +194,7 @@ Without IVF, 1-bit RaBitQ codes were no more accurate here than plain sign bits 
   its quality on real users is unknown.
 - The rules and default weights were checked on one dataset (Amazon ESCI, US English).
 - Hub models could not be downloaded where this was developed. That path is tested with a tiny random transformer, and
-  `bge`, `e5` and `Qwen3` have not been benchmarked here.
+  `bge`, `e5` and `Qwen3` have not been benchmarked yet: the Colab notebook does that.
 
 ## Development
 

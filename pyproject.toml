@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=69"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -7,7 +7,7 @@ name = "atlas-rs"
 version = "0.2.0"
 description = "Product search and recommendation over any catalogue, with an advisor, 1-bit RaBitQ and an agent interface"
 requires-python = ">=3.10"
-license = { text = "MIT" }
+license = "MIT"
 authors = [{ name = "Ilias Azizi" }]
 dependencies = ["numpy", "pandas", "pyarrow", "torch", "tokenizers", "faiss-cpu>=1.13", "pydantic>=2", "sqlalchemy>=2", "httpx", "fastapi", "uvicorn", "mcp>=2"]
 
@@ -16,6 +16,7 @@ atlas = "atlas_rs.cli:main"
 
 [project.optional-dependencies]
 hub = ["sentence-transformers>=5", "datasets", "accelerate"]
+ui = ["gradio"]
 benchmark = ["bm25s", "lightgbm", "scikit-learn", "matplotlib"]
 llm = ["transformers>=4.51", "peft", "accelerate"]
 dev = ["pytest", "ruff"]

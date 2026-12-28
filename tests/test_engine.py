@@ -163,8 +163,9 @@ def test_hub_model_path_with_a_tiny_random_transformer(catalogue, tmp_path):
     assert model.prompts == ("query: ", "passage: ")
     e = Engine.build(catalogue, advise(profile(catalogue)), model=model)
     before = e.model.encode(["red sneakers"], query=True)
-    tuned = e.model.clone().fit(["red sneakers"] * 40, ["acme running shoe red", "x"], [0] * 40, epochs=1, bs=8,
-                                lr=1e-3, out=str(tmp_path / "o"))
+    pairs = labels(e)[:80]
+    tuned = e.model.clone().fit([x["query"] for x in pairs], catalogue.product_title.str.lower().tolist(),
+                                list(range(80)), epochs=1, bs=8, lr=1e-3, out=str(tmp_path / "o"))
     assert np.allclose(before, e.model.encode(["red sneakers"], query=True))
     assert not np.allclose(before, tuned.encode(["red sneakers"], query=True))
     tuned.save(tmp_path / "saved")

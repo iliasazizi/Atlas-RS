@@ -9,6 +9,7 @@ import torch.nn.functional as F
 
 from .esci.encoder import Encoder, encode_text
 from .esci.encoder import embed as run_encoder
+from .vectors import normalize
 
 PROMPTS = {  # (query prefix, product prefix) published with each model family
     "e5": ("query: ", "passage: "),
@@ -109,13 +110,24 @@ class HubModel:
         if st is None:
             from sentence_transformers import SentenceTransformer
             st = SentenceTransformer(name)
+            # Product texts are short; long limits only cost memory and time.
+            st.max_seq_length = min(st.max_seq_length or 256, 256)
         self.name, self.st = name, st
         self.prompts = next((v for k, v in PROMPTS.items() if k in name), ("", ""))
 
     def encode(self, texts, query=False):
         prefix = self.prompts[0 if query else 1]
-        return self.st.encode([prefix + t for t in texts], normalize_embeddings=True, batch_size=64,
-                              convert_to_numpy=True, show_progress_bar=False)
+        cuda = self.st.device.type == "cuda"
+        texts = [prefix + t for t in texts]
+
+        def run(half):
+            with torch.autocast("cuda", torch.float16, enabled=half):
+                return self.st.encode(texts, batch_size=128 if cuda else 64, convert_to_numpy=True,
+                                      show_progress_bar=False)
+        x = run(cuda)
+        if not np.isfinite(x).all():  # some models overflow in half precision
+            x = run(False)
+        return normalize(x)
 
     def fit(self, queries, docs, doc_of, negatives=None, epochs=1, bs=32, lr=2e-5, seed=0, out="work/st"):
         from datasets import Dataset
@@ -130,7 +142,10 @@ class HubModel:
         cpu = not torch.cuda.is_available()
         args = SentenceTransformerTrainingArguments(
             output_dir=out, num_train_epochs=epochs, per_device_train_batch_size=bs, learning_rate=lr,
-            warmup_steps=0.1, save_strategy="no", report_to=[], disable_tqdm=True, seed=seed, use_cpu=cpu)
+            warmup_steps=0.1, save_strategy="no", report_to=[], disable_tqdm=True, seed=seed, use_cpu=cpu,
+            fp16=not cpu, logging_steps=100,
+            # A query with several good products must not see one of them as another's negative.
+            batch_sampler="no_duplicates")
         SentenceTransformerTrainer(self.st, args, train_dataset=Dataset.from_dict(rows),
                                    loss=MultipleNegativesRankingLoss(self.st)).train()
         return self

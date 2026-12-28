@@ -182,14 +182,21 @@ class Engine:
         if not query.strip():
             raise ValueError("the query is empty")
         allowed = self.mask(filters)
-        depth = min(max(200, 2 * (offset + k)), DEPTH)
+        order, ranks = self._ranked(query, offset + k, allowed, mode)
+        return [self.result(i, query=query, rank=ranks[i]) for i in order[offset:offset + k]]
+
+    def rank(self, query, k, mode="hybrid"):
+        """Row numbers only, for evaluation."""
+        return self._ranked(query, k, None, mode)[0][:k]
+
+    def _ranked(self, query, n, allowed, mode):
+        depth = min(max(200, 2 * n), DEPTH)
         lists = []
         if mode != "dense":
             lists.append(("bm25", 1.0, self.lexical(query, depth, allowed)))
         if mode != "bm25":
             lists.append(("dense", self.plan.dense_weight, self.semantic(query, depth, allowed)[0]))
-        order, ranks = fuse(lists)
-        return [self.result(i, query=query, rank=ranks[i]) for i in order[offset:offset + k]]
+        return fuse(lists)
 
     def result(self, i, query=None, rank=None, **extra):
         r = self.items.iloc[i]
