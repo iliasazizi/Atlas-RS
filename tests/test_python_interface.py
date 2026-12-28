@@ -38,6 +38,22 @@ def test_swapping_the_model_keeps_the_text_index(shop):
     assert other.search("wool scarf", k=1).title[0] == shop.search("wool scarf", k=1).title[0]
 
 
+def test_rebuilding_keeps_a_tuned_plan_and_model(shop, catalogue):
+    plan = shop.plan.model_copy(deep=True)
+    plan.dense_weight = 2.0
+    new = Atlas.build(catalogue.head(50), plan=plan, model=shop.engine.model)
+    assert new.plan.dense_weight == 2.0 and new.engine.model is shop.engine.model and len(new) == 50
+
+
+def test_missing_extras_say_what_to_install(monkeypatch):
+    import sys
+
+    from atlas_rs._extras import need
+    monkeypatch.setitem(sys.modules, "gradio", None)
+    with pytest.raises(ImportError, match=r"pip install 'atlas-rs\[ui\]'"):
+        need("gradio", "ui")
+
+
 def test_page_searches_with_filters(shop):
     pytest.importorskip("gradio")
     from atlas_rs.ui import create_ui
@@ -46,3 +62,6 @@ def test_page_searches_with_filters(shop):
     blanks = [None] * (len(next(f for f in page.fns.values() if f.fn is fn).inputs) - 3)
     table, why = fn("desk lamp", "hybrid", 5, *blanks)
     assert len(table) == 5 and "matched" in why
+    names = [i.label for i in next(f for f in page.fns.values() if f.fn is fn).inputs[3:]]
+    values = ["100" if n == "price, max" else "" if "," in n else None for n in names]
+    assert fn("desk lamp", "hybrid", 5, *values)[0].price.max() <= 100

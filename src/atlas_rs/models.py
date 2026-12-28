@@ -7,8 +7,9 @@ import numpy as np
 import torch
 import torch.nn.functional as F
 
-from .esci.encoder import Encoder, encode_text
-from .esci.encoder import embed as run_encoder
+from ._extras import need
+from .encoder import Encoder, encode_text
+from .encoder import embed as run_encoder
 from .vectors import normalize
 
 PROMPTS = {  # (query prefix, product prefix) published with each model family
@@ -31,10 +32,12 @@ class LocalModel:
         from tokenizers import models as tk
         t = Tokenizer(tk.BPE(unk_token="[UNK]"))
         t.normalizer = normalizers.Sequence([normalizers.NFKC(), normalizers.Lowercase()])
-        t.pre_tokenizer = pre_tokenizers.BertPreTokenizer()
+        # Mark where words start rather than where they continue: with a continuation prefix the trainer
+        # numbers its pieces in random order, and two builds of the same data would differ.
+        t.pre_tokenizer = pre_tokenizers.Sequence([pre_tokenizers.BertPreTokenizer(),
+                                                   pre_tokenizers.Metaspace(prepend_scheme="always")])
         t.train_from_iterator(texts, trainers.BpeTrainer(
-            vocab_size=vocab, special_tokens=["[PAD]", "[UNK]"], continuing_subword_prefix="##",
-            show_progress=False))
+            vocab_size=vocab, special_tokens=["[PAD]", "[UNK]"], show_progress=False))
         torch.manual_seed(seed)
         return cls(t, Encoder(t.get_vocab_size()))
 
@@ -108,8 +111,7 @@ class HubModel:
 
     def __init__(self, name, st=None):
         if st is None:
-            from sentence_transformers import SentenceTransformer
-            st = SentenceTransformer(name)
+            st = need("sentence_transformers", "hub").SentenceTransformer(name)
             # Product texts are short; long limits only cost memory and time.
             st.max_seq_length = min(st.max_seq_length or 256, 256)
         self.name, self.st = name, st
@@ -130,6 +132,8 @@ class HubModel:
         return normalize(x)
 
     def fit(self, queries, docs, doc_of, negatives=None, epochs=1, bs=32, lr=2e-5, seed=0, out="work/st"):
+        need("datasets", "hub")
+        need("accelerate", "hub")
         from datasets import Dataset
         from sentence_transformers import SentenceTransformerTrainer, SentenceTransformerTrainingArguments
         from sentence_transformers.sentence_transformer.losses import MultipleNegativesRankingLoss
@@ -162,9 +166,8 @@ class HubModel:
 
     @classmethod
     def load(cls, path):
-        from sentence_transformers import SentenceTransformer
         meta = json.loads((Path(path) / "model.json").read_text())
-        return cls(meta["name"], SentenceTransformer(str(Path(path) / "st")))
+        return cls(meta["name"], need("sentence_transformers", "hub").SentenceTransformer(str(Path(path) / "st")))
 
 
 def load_model(path):

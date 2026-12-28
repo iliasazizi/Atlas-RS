@@ -1,0 +1,376 @@
+query,product_id,label
+black sneakers alderway,P0001,1
+black trainers alderway,P0001,1
+blue sneakers alderway,P0002,1
+blue trainers alderway,P0002,1
+green sneakers alderway,P0003,1
+green trainers alderway,P0003,1
+grey sneakers alderway,P0004,1
+grey trainers alderway,P0004,1
+red sneakers alderway,P0005,1
+red trainers alderway,P0005,1
+black sneakers brightfen,P0006,1
+black trainers brightfen,P0006,1
+blue sneakers brightfen,P0007,1
+blue trainers brightfen,P0007,1
+green sneakers brightfen,P0008,1
+green trainers brightfen,P0008,1
+grey sneakers brightfen,P0009,1
+grey trainers brightfen,P0009,1
+red sneakers brightfen,P0010,1
+red trainers brightfen,P0010,1
+black sneakers corvane,P0011,1
+black trainers corvane,P0011,1
+blue sneakers corvane,P0012,1
+blue trainers corvane,P0012,1
+green sneakers corvane,P0013,1
+green trainers corvane,P0013,1
+grey sneakers corvane,P0014,1
+grey trainers corvane,P0014,1
+red sneakers corvane,P0015,1
+red trainers corvane,P0015,1
+black sneakers dunmora,P0016,1
+black trainers dunmora,P0016,1
+blue sneakers dunmora,P0017,1
+blue trainers dunmora,P0017,1
+green sneakers dunmora,P0018,1
+green trainers dunmora,P0018,1
+grey sneakers dunmora,P0019,1
+grey trainers dunmora,P0019,1
+red sneakers dunmora,P0020,1
+red trainers dunmora,P0020,1
+black sneakers eskelle,P0021,1
+black trainers eskelle,P0021,1
+blue sneakers eskelle,P0022,1
+blue trainers eskelle,P0022,1
+green sneakers eskelle,P0023,1
+green trainers eskelle,P0023,1
+grey sneakers eskelle,P0024,1
+grey trainers eskelle,P0024,1
+red sneakers eskelle,P0025,1
+red trainers eskelle,P0025,1
+black trekking footwear alderway,P0026,1
+blue trekking footwear alderway,P0027,1
+green trekking footwear alderway,P0028,1
+grey trekking footwear alderway,P0029,1
+red trekking footwear alderway,P0030,1
+black trekking footwear brightfen,P0031,1
+blue trekking footwear brightfen,P0032,1
+green trekking footwear brightfen,P0033,1
+grey trekking footwear brightfen,P0034,1
+red trekking footwear brightfen,P0035,1
+black trekking footwear corvane,P0036,1
+blue trekking footwear corvane,P0037,1
+green trekking footwear corvane,P0038,1
+grey trekking footwear corvane,P0039,1
+red trekking footwear corvane,P0040,1
+black trekking footwear dunmora,P0041,1
+blue trekking footwear dunmora,P0042,1
+green trekking footwear dunmora,P0043,1
+grey trekking footwear dunmora,P0044,1
+red trekking footwear dunmora,P0045,1
+black trekking footwear eskelle,P0046,1
+blue trekking footwear eskelle,P0047,1
+green trekking footwear eskelle,P0048,1
+grey trekking footwear eskelle,P0049,1
+red trekking footwear eskelle,P0050,1
+black athletic hosiery alderway,P0051,1
+blue athletic hosiery alderway,P0052,1
+green athletic hosiery alderway,P0053,1
+grey athletic hosiery alderway,P0054,1
+red athletic hosiery alderway,P0055,1
+black athletic hosiery brightfen,P0056,1
+blue athletic hosiery brightfen,P0057,1
+green athletic hosiery brightfen,P0058,1
+grey athletic hosiery brightfen,P0059,1
+red athletic hosiery brightfen,P0060,1
+black athletic hosiery corvane,P0061,1
+blue athletic hosiery corvane,P0062,1
+green athletic hosiery corvane,P0063,1
+grey athletic hosiery corvane,P0064,1
+red athletic hosiery corvane,P0065,1
+black athletic hosiery dunmora,P0066,1
+blue athletic hosiery dunmora,P0067,1
+green athletic hosiery dunmora,P0068,1
+grey athletic hosiery dunmora,P0069,1
+red athletic hosiery dunmora,P0070,1
+black athletic hosiery eskelle,P0071,1
+blue athletic hosiery eskelle,P0072,1
+green athletic hosiery eskelle,P0073,1
+grey athletic hosiery eskelle,P0074,1
+red athletic hosiery eskelle,P0075,1
+black anorak alderway,P0076,1
+black waterproof coat alderway,P0076,1
+blue anorak alderway,P0077,1
+blue waterproof coat alderway,P0077,1
+green anorak alderway,P0078,1
+green waterproof coat alderway,P0078,1
+grey anorak alderway,P0079,1
+grey waterproof coat alderway,P0079,1
+red anorak alderway,P0080,1
+red waterproof coat alderway,P0080,1
+black anorak brightfen,P0081,1
+black waterproof coat brightfen,P0081,1
+blue anorak brightfen,P0082,1
+blue waterproof coat brightfen,P0082,1
+green anorak brightfen,P0083,1
+green waterproof coat brightfen,P0083,1
+grey anorak brightfen,P0084,1
+grey waterproof coat brightfen,P0084,1
+red anorak brightfen,P0085,1
+red waterproof coat brightfen,P0085,1
+black anorak corvane,P0086,1
+black waterproof coat corvane,P0086,1
+blue anorak corvane,P0087,1
+blue waterproof coat corvane,P0087,1
+green anorak corvane,P0088,1
+green waterproof coat corvane,P0088,1
+grey anorak corvane,P0089,1
+grey waterproof coat corvane,P0089,1
+red anorak corvane,P0090,1
+red waterproof coat corvane,P0090,1
+black anorak dunmora,P0091,1
+black waterproof coat dunmora,P0091,1
+blue anorak dunmora,P0092,1
+blue waterproof coat dunmora,P0092,1
+green anorak dunmora,P0093,1
+green waterproof coat dunmora,P0093,1
+grey anorak dunmora,P0094,1
+grey waterproof coat dunmora,P0094,1
+red anorak dunmora,P0095,1
+red waterproof coat dunmora,P0095,1
+black anorak eskelle,P0096,1
+black waterproof coat eskelle,P0096,1
+blue anorak eskelle,P0097,1
+blue waterproof coat eskelle,P0097,1
+green anorak eskelle,P0098,1
+green waterproof coat eskelle,P0098,1
+grey anorak eskelle,P0099,1
+grey waterproof coat eskelle,P0099,1
+red anorak eskelle,P0100,1
+red waterproof coat eskelle,P0100,1
+black muffler alderway,P0101,1
+blue muffler alderway,P0102,1
+green muffler alderway,P0103,1
+grey muffler alderway,P0104,1
+red muffler alderway,P0105,1
+black muffler brightfen,P0106,1
+blue muffler brightfen,P0107,1
+green muffler brightfen,P0108,1
+grey muffler brightfen,P0109,1
+red muffler brightfen,P0110,1
+black muffler corvane,P0111,1
+blue muffler corvane,P0112,1
+green muffler corvane,P0113,1
+grey muffler corvane,P0114,1
+red muffler corvane,P0115,1
+black muffler dunmora,P0116,1
+blue muffler dunmora,P0117,1
+green muffler dunmora,P0118,1
+grey muffler dunmora,P0119,1
+red muffler dunmora,P0120,1
+black muffler eskelle,P0121,1
+blue muffler eskelle,P0122,1
+green muffler eskelle,P0123,1
+grey muffler eskelle,P0124,1
+red muffler eskelle,P0125,1
+black rucksack alderway,P0126,1
+blue rucksack alderway,P0127,1
+green rucksack alderway,P0128,1
+grey rucksack alderway,P0129,1
+red rucksack alderway,P0130,1
+black rucksack brightfen,P0131,1
+blue rucksack brightfen,P0132,1
+green rucksack brightfen,P0133,1
+grey rucksack brightfen,P0134,1
+red rucksack brightfen,P0135,1
+black rucksack corvane,P0136,1
+blue rucksack corvane,P0137,1
+green rucksack corvane,P0138,1
+grey rucksack corvane,P0139,1
+red rucksack corvane,P0140,1
+black rucksack dunmora,P0141,1
+blue rucksack dunmora,P0142,1
+green rucksack dunmora,P0143,1
+grey rucksack dunmora,P0144,1
+red rucksack dunmora,P0145,1
+black rucksack eskelle,P0146,1
+blue rucksack eskelle,P0147,1
+green rucksack eskelle,P0148,1
+grey rucksack eskelle,P0149,1
+red rucksack eskelle,P0150,1
+black canteen alderway,P0151,1
+black flask alderway,P0151,1
+blue canteen alderway,P0152,1
+blue flask alderway,P0152,1
+green canteen alderway,P0153,1
+green flask alderway,P0153,1
+grey canteen alderway,P0154,1
+grey flask alderway,P0154,1
+red canteen alderway,P0155,1
+red flask alderway,P0155,1
+black canteen brightfen,P0156,1
+black flask brightfen,P0156,1
+blue canteen brightfen,P0157,1
+blue flask brightfen,P0157,1
+green canteen brightfen,P0158,1
+green flask brightfen,P0158,1
+grey canteen brightfen,P0159,1
+grey flask brightfen,P0159,1
+red canteen brightfen,P0160,1
+red flask brightfen,P0160,1
+black canteen corvane,P0161,1
+black flask corvane,P0161,1
+blue canteen corvane,P0162,1
+blue flask corvane,P0162,1
+green canteen corvane,P0163,1
+green flask corvane,P0163,1
+grey canteen corvane,P0164,1
+grey flask corvane,P0164,1
+red canteen corvane,P0165,1
+red flask corvane,P0165,1
+black canteen dunmora,P0166,1
+black flask dunmora,P0166,1
+blue canteen dunmora,P0167,1
+blue flask dunmora,P0167,1
+green canteen dunmora,P0168,1
+green flask dunmora,P0168,1
+grey canteen dunmora,P0169,1
+grey flask dunmora,P0169,1
+red canteen dunmora,P0170,1
+red flask dunmora,P0170,1
+black canteen eskelle,P0171,1
+black flask eskelle,P0171,1
+blue canteen eskelle,P0172,1
+blue flask eskelle,P0172,1
+green canteen eskelle,P0173,1
+green flask eskelle,P0173,1
+grey canteen eskelle,P0174,1
+grey flask eskelle,P0174,1
+red canteen eskelle,P0175,1
+red flask eskelle,P0175,1
+black pilates pad alderway,P0176,1
+blue pilates pad alderway,P0177,1
+green pilates pad alderway,P0178,1
+grey pilates pad alderway,P0179,1
+red pilates pad alderway,P0180,1
+black pilates pad brightfen,P0181,1
+blue pilates pad brightfen,P0182,1
+green pilates pad brightfen,P0183,1
+grey pilates pad brightfen,P0184,1
+red pilates pad brightfen,P0185,1
+black pilates pad corvane,P0186,1
+blue pilates pad corvane,P0187,1
+green pilates pad corvane,P0188,1
+grey pilates pad corvane,P0189,1
+red pilates pad corvane,P0190,1
+black pilates pad dunmora,P0191,1
+blue pilates pad dunmora,P0192,1
+green pilates pad dunmora,P0193,1
+grey pilates pad dunmora,P0194,1
+red pilates pad dunmora,P0195,1
+black pilates pad eskelle,P0196,1
+blue pilates pad eskelle,P0197,1
+green pilates pad eskelle,P0198,1
+grey pilates pad eskelle,P0199,1
+red pilates pad eskelle,P0200,1
+black reading light alderway,P0201,1
+blue reading light alderway,P0202,1
+green reading light alderway,P0203,1
+grey reading light alderway,P0204,1
+red reading light alderway,P0205,1
+black reading light brightfen,P0206,1
+blue reading light brightfen,P0207,1
+green reading light brightfen,P0208,1
+grey reading light brightfen,P0209,1
+red reading light brightfen,P0210,1
+black reading light corvane,P0211,1
+blue reading light corvane,P0212,1
+green reading light corvane,P0213,1
+grey reading light corvane,P0214,1
+red reading light corvane,P0215,1
+black reading light dunmora,P0216,1
+blue reading light dunmora,P0217,1
+green reading light dunmora,P0218,1
+grey reading light dunmora,P0219,1
+red reading light dunmora,P0220,1
+black reading light eskelle,P0221,1
+blue reading light eskelle,P0222,1
+green reading light eskelle,P0223,1
+grey reading light eskelle,P0224,1
+red reading light eskelle,P0225,1
+black swivel seat alderway,P0226,1
+blue swivel seat alderway,P0227,1
+green swivel seat alderway,P0228,1
+grey swivel seat alderway,P0229,1
+red swivel seat alderway,P0230,1
+black swivel seat brightfen,P0231,1
+blue swivel seat brightfen,P0232,1
+green swivel seat brightfen,P0233,1
+grey swivel seat brightfen,P0234,1
+red swivel seat brightfen,P0235,1
+black swivel seat corvane,P0236,1
+blue swivel seat corvane,P0237,1
+green swivel seat corvane,P0238,1
+grey swivel seat corvane,P0239,1
+red swivel seat corvane,P0240,1
+black swivel seat dunmora,P0241,1
+blue swivel seat dunmora,P0242,1
+green swivel seat dunmora,P0243,1
+grey swivel seat dunmora,P0244,1
+red swivel seat dunmora,P0245,1
+black swivel seat eskelle,P0246,1
+blue swivel seat eskelle,P0247,1
+green swivel seat eskelle,P0248,1
+grey swivel seat eskelle,P0249,1
+red swivel seat eskelle,P0250,1
+black burr mill alderway,P0251,1
+blue burr mill alderway,P0252,1
+green burr mill alderway,P0253,1
+grey burr mill alderway,P0254,1
+red burr mill alderway,P0255,1
+black burr mill brightfen,P0256,1
+blue burr mill brightfen,P0257,1
+green burr mill brightfen,P0258,1
+grey burr mill brightfen,P0259,1
+red burr mill brightfen,P0260,1
+black burr mill corvane,P0261,1
+blue burr mill corvane,P0262,1
+green burr mill corvane,P0263,1
+grey burr mill corvane,P0264,1
+red burr mill corvane,P0265,1
+black burr mill dunmora,P0266,1
+blue burr mill dunmora,P0267,1
+green burr mill dunmora,P0268,1
+grey burr mill dunmora,P0269,1
+red burr mill dunmora,P0270,1
+black burr mill eskelle,P0271,1
+blue burr mill eskelle,P0272,1
+green burr mill eskelle,P0273,1
+grey burr mill eskelle,P0274,1
+red burr mill eskelle,P0275,1
+black demitasse set alderway,P0276,1
+blue demitasse set alderway,P0277,1
+green demitasse set alderway,P0278,1
+grey demitasse set alderway,P0279,1
+red demitasse set alderway,P0280,1
+black demitasse set brightfen,P0281,1
+blue demitasse set brightfen,P0282,1
+green demitasse set brightfen,P0283,1
+grey demitasse set brightfen,P0284,1
+red demitasse set brightfen,P0285,1
+black demitasse set corvane,P0286,1
+blue demitasse set corvane,P0287,1
+green demitasse set corvane,P0288,1
+grey demitasse set corvane,P0289,1
+red demitasse set corvane,P0290,1
+black demitasse set dunmora,P0291,1
+blue demitasse set dunmora,P0292,1
+green demitasse set dunmora,P0293,1
+grey demitasse set dunmora,P0294,1
+red demitasse set dunmora,P0295,1
+black demitasse set eskelle,P0296,1
+blue demitasse set eskelle,P0297,1
+green demitasse set eskelle,P0298,1
+grey demitasse set eskelle,P0299,1
+red demitasse set eskelle,P0300,1

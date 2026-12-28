@@ -3,6 +3,8 @@ from pathlib import Path
 
 import pandas as pd
 
+from ._extras import need
+
 
 def load(source, table=None, query=None, limit=None):
     """`source` is a DataFrame, a list of dicts, a file path or a SQLAlchemy database URL."""
@@ -35,7 +37,7 @@ def _file(path):
 
 
 def _sql(url, table, query, limit):
-    import sqlalchemy as sa
+    sa = need("sqlalchemy", "sql")
 
     engine = sa.create_engine(url)
     try:

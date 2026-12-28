@@ -1,9 +1,11 @@
 """A small web page to try an index by hand."""
 import json
 
+from ._extras import need
+
 
 def create_ui(atlas):
-    import gradio as gr
+    gr = need("gradio", "ui")
 
     facets = atlas.engine.facets(50)
     choices = {f: v["values"] for f, v in facets.items() if v["type"] == "values" and v["values"]}
@@ -14,7 +16,10 @@ def create_ui(atlas):
         out = {n: v for n, v in zip(names, values) if v}
         rest = values[len(names):]
         for i, n in enumerate(bounds):
-            r = {k: x for k, x in zip(("min", "max"), rest[2 * i:2 * i + 2]) if x is not None}
+            try:
+                r = {k: float(x) for k, x in zip(("min", "max"), rest[2 * i:2 * i + 2]) if (x or "").strip()}
+            except ValueError:
+                raise gr.Error(f"{n}: type a number, or leave it empty") from None
             if r:
                 out[n] = r
         return out
@@ -44,8 +49,9 @@ def create_ui(atlas):
             with gr.Row():
                 for n in names:
                     inputs.append(gr.Dropdown(choices[n], label=n, multiselect=True))
+            with gr.Row():  # text boxes, because an empty number box is sent as 0
                 for n in bounds:
-                    inputs += [gr.Number(label=f"{n}, min", value=None), gr.Number(label=f"{n}, max", value=None)]
+                    inputs += [gr.Textbox(label=f"{n}, {end}", placeholder="any") for end in ("min", "max")]
             go = gr.Button("Search", variant="primary")
             table = gr.Dataframe(label="Products", wrap=True)
             why = gr.Code(label="Why the first three matched", language="json")

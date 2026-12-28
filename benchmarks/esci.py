@@ -1,6 +1,6 @@
 """Atlas RS on 482,105 real Amazon products, scored on ESCI test queries nothing was tuned on.
 
-Run `make data` first. Writes results/atlas.json.
+Run `make data` first (see docs/benchmarks.md). Writes results/atlas.json.
 """
 import json
 import resource
@@ -13,12 +13,12 @@ import numpy as np
 import pandas as pd
 
 from atlas_rs.advisor import Constraints, advise
-from atlas_rs.client import export
+from atlas_rs.browser import export
+from atlas_rs.datasets.esci import load
 from atlas_rs.engine import Engine, trim
-from atlas_rs.esci.data import load
-from atlas_rs.esci.metrics import bootstrap_ci
 from atlas_rs.finetune import learn, recall
 from atlas_rs.lexical import BM25F
+from atlas_rs.metrics import bootstrap_ci
 from atlas_rs.profile import profile
 
 K, N = 100, 2000

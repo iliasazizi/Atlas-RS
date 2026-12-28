@@ -1,0 +1,19 @@
+name: Bug report
+description: Something does not work as documented
+labels: [bug]
+body:
+  - type: textarea
+    attributes:
+      label: What happened, and what did you expect?
+    validations: { required: true }
+  - type: textarea
+    attributes:
+      label: Smallest code that shows it
+      description: The sample shop in examples/data is handy. Remove private data and credentials.
+      render: python
+    validations: { required: true }
+  - type: input
+    attributes:
+      label: Versions
+      description: Output of `atlas --version` and `python --version`, and your system
+    validations: { required: true }

@@ -4,6 +4,10 @@ import hmac
 import os
 from typing import Any, Literal
 
+from ._extras import need
+
+need("fastapi", "server")
+
 from fastapi import Depends, FastAPI, Header, HTTPException, Request
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field

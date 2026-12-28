@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atlas RS in the browser</title>
+<style>
+  :root { color-scheme: light dark; --line: color-mix(in srgb, currentColor 18%, transparent); }
+  body { font: 16px/1.5 system-ui, sans-serif; max-width: 62rem; margin: 2.5rem auto; padding: 0 1.25rem; }
+  main { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 2rem; }
+  h2 { font-size: 1rem; }
+  ul { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
+  li { border-bottom: 1px solid var(--line); }
+  button { all: unset; box-sizing: border-box; width: 100%; cursor: pointer; }
+  li > * { display: flex; justify-content: space-between; gap: 1rem; padding: .6rem .25rem; }
+  button:hover { background: color-mix(in srgb, currentColor 8%, transparent); }
+  button:focus-visible { outline: 2px solid; }
+  .price { font-variant-numeric: tabular-nums; }
+</style>
+<h1>Recommendations without a server</h1>
+<p>Click products. The history stays in this page: open the network tab, nothing is sent.</p>
+<main>
+  <section><h2>Products</h2><ul id="all"></ul></section>
+  <section><h2 id="label">Recommended for you</h2><ul id="picks"><li><span>Click a product first.</span></li></ul></section>
+</main>
+<script type="module">
+  import { AtlasClient } from "./atlas/atlas-client.js";
+  const history = [];
+  const row = (p, click) => {
+    const li = document.createElement("li"), el = document.createElement(click ? "button" : "span");
+    const title = document.createElement("span"), price = document.createElement("span");
+    title.textContent = p.title;
+    price.textContent = p.price.toFixed(2);
+    price.className = "price";
+    el.append(title, price);
+    if (click) el.onclick = click;
+    li.append(el);
+    return li;
+  };
+  try {
+    const atlas = await AtlasClient.load("./atlas");
+    for (let i = 0; i < atlas.count; i += 25) {
+      const p = atlas.item(i);
+      document.querySelector("#all").append(row(p, () => {
+        if (history.at(-1) !== p.id) history.push(p.id);
+        const start = performance.now(), picks = atlas.recommend(history, 8);
+        document.querySelector("#label").textContent =
+          `Recommended for you (${(performance.now() - start).toFixed(1)} ms)`;
+        document.querySelector("#picks").replaceChildren(...picks.map((x) => row(x)));
+      }));
+    }
+  } catch (e) {
+    document.querySelector("#picks").textContent = `Run export.py first, then serve this folder. (${e.message})`;
+  }
+</script>
+</html>

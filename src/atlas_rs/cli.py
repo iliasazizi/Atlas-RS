@@ -5,7 +5,8 @@ import os
 import sys
 from pathlib import Path
 
-from . import sources
+from . import __version__, sources
+from ._extras import need
 from .advisor import Constraints, Plan
 from .engine import Engine
 from .service import Service
@@ -24,29 +25,16 @@ def add_source(p):
     p.add_argument("--currency", default="USD")
 
 
-def show(p, plan, out=sys.stderr):
-    def w(s=""):
-        print(s, file=out)
-    w(f"{p.rows:,} products, language: {p.language}\n")
-    w("BM25 fields      " + ", ".join(f"{k} (x{v:g})" for k, v in plan.bm25.items()))
-    w("Embedded fields  " + ", ".join(plan.embed))
-    w("Filters          " + (", ".join(plan.filters) or "none"))
-    w(f"Model            {plan.model}: {plan.reasons['model']}")
-    w(f"Index            {plan.index}: {plan.reasons['index']}")
-    w(f"Learning         {plan.reasons['finetune']}")
-    if plan.excluded:
-        w("\nLeft out")
-        for k, v in plan.excluded.items():
-            w(f"  {k}: {v}")
-    w("\nWhere it runs")
-    for x in plan.placement:
-        w(f"  [{x.where:6}] {x.component}: {x.reason}")
-    for x in plan.warnings:
-        w(f"\nWarning: {x}")
-
-
 def main(argv=None):
+    try:
+        run(argv)
+    except (ValueError, KeyError, FileNotFoundError, ImportError) as e:  # mistakes to explain, not to trace
+        sys.exit(f"atlas: {e.args[0] if isinstance(e, KeyError) else e}")
+
+
+def run(argv):
     a = argparse.ArgumentParser(prog="atlas", description=__doc__)
+    a.add_argument("--version", action="version", version=f"atlas-rs {__version__}")
     sub = a.add_subparsers(dest="cmd", required=True)
     p = sub.add_parser("advise", help="profile a catalogue and print a plan as JSON")
     add_source(p)
@@ -94,7 +82,7 @@ def main(argv=None):
         prof, plan = s.advise(df, c)
         if a.cmd == "build" and a.plan:
             plan = Plan.model_validate_json(Path(a.plan).read_text())
-        show(prof, plan)
+        print(f"{prof.rows:,} products, language: {prof.language}\n\n{plan.summary()}", file=sys.stderr)
         if a.cmd == "advise":
             print(plan.model_dump_json(indent=2))
         else:
@@ -111,10 +99,10 @@ def main(argv=None):
         e.save(a.index)
         dump(report)
     elif a.cmd == "export-client":
-        from .client import export
+        from .browser import export
         dump(export(Engine.load(a.index), a.out, a.fields, a.max_mb, a.max_items))
     elif a.cmd == "serve":
-        import uvicorn
+        uvicorn = need("uvicorn", "server")
 
         from .api import create_app
         path = a.config or os.environ.get("ATLAS_CONFIG")

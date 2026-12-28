@@ -15,8 +15,8 @@ import pandas as pd
 from . import sources
 from .advisor import Constraints, advise, validate
 from .engine import Engine, embed_all
-from .esci.metrics import bootstrap_ci
 from .finetune import learn, recall
+from .metrics import bootstrap_ci
 from .models import HubModel, LocalModel
 from .profile import profile
 
@@ -48,12 +48,10 @@ class Atlas:
         plan = plan or advise(p, Constraints(**constraints))
         plan = plan.model_copy(deep=True)
         validate(plan, p)
-        if isinstance(model, str):
-            plan.model, model = model, None
-        elif model is not None:
-            plan.model = model.name
-        if plan.model != "atlas-local":
-            plan.dense_weight = 1.0
+        name = model if isinstance(model, str) or model is None else model.name
+        if name and name != plan.model:  # same model as the plan: keep its tuned weight
+            plan.model, plan.dense_weight = name, 0.25 if name == "atlas-local" else 1.0
+        model = None if isinstance(model, str) else model
         return cls(Engine.build(df, plan, model))
 
     def with_model(self, model):
@@ -81,6 +79,7 @@ class Atlas:
         return r if raw else self._table(r)
 
     def recommend(self, liked, k=10, filters=None, raw=False):
+        """Products close to one id or to a history of ids, oldest first."""
         r = self.engine.recommend([liked] if isinstance(liked, str) else list(liked), k, filters)
         return r if raw else self._table(r)
 
@@ -118,13 +117,38 @@ class Atlas:
                           for f in rerank}, name="overlap with exact search")
 
     def learn(self, labels, model=True, **kw):
+        """Tune field weights, fine-tune the model, then rebalance BM25 and embeddings.
+
+        `labels` holds query, product_id and an optional label from 0 to 1. A fifth of the queries is
+        held out to decide what to keep. `model=False` tunes weights only. Other keywords go to the
+        model's `fit`, for example `epochs`, `bs` and `lr`. `k` sets the recall@k to optimize. Returns a report.
+        """
         return learn(self.engine, labels, model=model, **kw)
 
+    def learn_events(self, events):
+        """Use browsing or purchase histories in recommendations.
+
+        `events` holds user_id, product_id and an optional timestamp. Replaces earlier events and
+        returns how many products now have neighbors.
+        """
+        return self.engine.learn_events(events)
+
+    def product(self, product_id):
+        """One product as a dict."""
+        return self.engine.result(self.engine.rows([product_id])[0])
+
+    def export_browser(self, out, fields=None, max_mb=20, max_items=None):
+        """Write a bundle that recommends in the browser. Everything in it becomes public."""
+        from .browser import export
+        return export(self.engine, out, fields, max_mb, max_items)
+
     def save(self, path):
+        """Write the index to a folder, replacing an older one only once the new one is complete."""
         self.engine.save(path)
 
     @classmethod
     def load(cls, path):
+        """Open a saved index."""
         return cls(Engine.load(path))
 
     def ui(self, **launch):

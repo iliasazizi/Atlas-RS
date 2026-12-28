@@ -42,14 +42,14 @@ for f in ("examples", "products"):
     if not os.path.exists(f"raw/{{f}}.parquet"):
         subprocess.run(["curl", "-fsSL", f"{BASE}/shopping_queries_dataset_{{f}}.parquet", "-o", f"raw/{{f}}.parquet"],
                        check=True)
-subprocess.run([sys.executable, "-m", "atlas_rs.esci.data"], check=True)"""),
+subprocess.run([sys.executable, "-m", "atlas_rs.datasets.esci"], check=True)"""),
     ("code", """
 # Settings. Lower PRODUCTS or remove Qwen for a faster run.
 MODELS = ["BAAI/bge-small-en-v1.5", "intfloat/multilingual-e5-small", "Qwen/Qwen3-Embedding-0.6B"]
 FINETUNE = "BAAI/bge-small-en-v1.5"
 PRODUCTS, QUERIES, MAX_PAIRS = 100_000, 1000, 60_000"""),
     ("code", """
-from atlas_rs.esci.pretrained import run, table
+from atlas_rs.benchmark import run, table
 shop, results = run(MODELS, FINETUNE, PRODUCTS, QUERIES, MAX_PAIRS, bs=64)"""),
     ("code", """
 print("RESULTS_JSON_START"); print(open("pretrained.json").read()); print("RESULTS_JSON_END")

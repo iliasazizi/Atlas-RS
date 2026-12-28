@@ -8,6 +8,7 @@ import json
 
 from pydantic import BaseModel, Field
 
+from ._extras import need
 from .profile import Profile
 
 WEIGHTS = {"title": 3.0, "brand": 2.0, "code": 2.0, "category": 1.5, "attribute": 1.0, "bullets": 1.0,
@@ -59,6 +60,22 @@ class Plan(BaseModel):
     placement: list[Placement] = []
     reasons: dict[str, str] = {}
     warnings: list[str] = []
+
+    def summary(self) -> str:
+        """The plan in plain text, with the reason for each choice."""
+        why = self.reasons.get
+        out = ["BM25 fields      " + ", ".join(f"{k} (x{v:g})" for k, v in self.bm25.items()),
+               "Embedded fields  " + ", ".join(self.embed),
+               "Filters          " + (", ".join(self.filters) or "none"),
+               f"Model            {self.model}" + (f": {why('model')}" if why("model") else ""),
+               f"Index            {self.index}" + (f": {why('index')}" if why("index") else "")]
+        if why("finetune"):
+            out.append(f"Learning         {why('finetune')}")
+        if self.excluded:
+            out += ["", "Left out", *(f"  {k}: {v}" for k, v in self.excluded.items())]
+        if self.placement:
+            out += ["", "Where it runs", *(f"  [{x.where:6}] {x.component}: {x.reason}" for x in self.placement)]
+        return "\n".join(out + [f"\nWarning: {w}" for w in self.warnings])
 
 
 def advise(p: Profile, c: Constraints | None = None) -> Plan:
@@ -231,7 +248,7 @@ def refine(plan: Plan, p: Profile, ask):
 
 def openai_compatible(base_url, model, api_key=None, timeout=60):
     """`ask` for any server with a /chat/completions route (Ollama, vLLM, hosted providers)."""
-    import httpx
+    httpx = need("httpx", "server")
 
     def ask(system, user):
         r = httpx.post(base_url.rstrip("/") + "/chat/completions", timeout=timeout,

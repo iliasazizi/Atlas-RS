@@ -1,5 +1,4 @@
 raw
-raw/
 work/
 __pycache__/
 *.egg-info/
@@ -10,3 +9,8 @@ __pycache__/
 build/
 dist/
 indexes/
+site/
+nohup.out
+.venv/
+.ipynb_checkpoints/
+examples/browser/atlas/

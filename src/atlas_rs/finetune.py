@@ -9,7 +9,7 @@ import numpy as np
 import pandas as pd
 
 from .engine import Engine, document, embed_all, fuse
-from .esci.metrics import bootstrap_ci
+from .metrics import bootstrap_ci
 from .vectors import RaBitQ
 
 
@@ -77,7 +77,7 @@ def tune_fields(engine: Engine, data, k=100, max_queries=300, grid=(0, 0.25, 0.5
             "recall_before": float(before.mean()), "recall_after": float(after.mean()), "difference_ci": diff}
 
 
-def tune_fusion(engine: Engine, data, k=100, max_queries=1000, grid=(0, 0.1, 0.25, 0.5, 1, 2)):
+def tune_fusion(engine: Engine, data, k=100, max_queries=1000, grid=(0, 0.1, 0.25, 0.5, 1, 2, 4)):
     """Balance BM25 and embeddings on held-out queries: on its own training queries a fine-tuned
     model looks almost perfect and would take over the ranking."""
     train = data["truth"].sample(min(max_queries, len(data["truth"])), random_state=1)
@@ -85,7 +85,10 @@ def tune_fusion(engine: Engine, data, k=100, max_queries=1000, grid=(0, 0.1, 0.2
     den = [engine.semantic(q, 200)[0] for q in train.index]
     scores = {g: float(recall([fuse([("b", 1.0, a), ("d", g, b)])[0] for a, b in zip(lex, den)], train, k).mean())
               for g in grid}
-    engine.plan.dense_weight = float(max(scores, key=scores.get))
+    best, now = max(scores.values()), engine.plan.dense_weight
+    # Ties say nothing, so they must not move the weight further than needed.
+    tied = [g for g, s in scores.items() if s >= best - 1e-9]
+    engine.plan.dense_weight = float(min(tied, key=lambda g: abs(g - now)))
     return {"dense_weight": engine.plan.dense_weight, "recall_by_weight": scores}
 
 
@@ -116,13 +119,18 @@ def finetune(engine: Engine, data, k=100, min_queries=50, max_pairs=None, **fit)
             "reason": "held-out recall improved" if applied else "no clear held-out gain, so the old model stays"}
 
 
-def learn(engine: Engine, labels, model=True, **kw):
-    """Everything labels can teach, in order: field weights, model, then the fusion weight."""
+def learn(engine: Engine, labels, model=True, k=None, **kw):
+    """Everything labels can teach, in order: field weights, model, then the fusion weight.
+
+    Choices are judged by recall@k. By default k is 100, or less for a small catalogue, where
+    recall@100 would be high whatever the settings and so could not tell them apart.
+    """
+    k = k or min(100, max(5, len(engine.items) // 50))
     data = prepare(engine, labels)
     if len(data["truth"]) == 0:
         raise ValueError("no held-out queries: provide more labeled queries")
-    out = {"unknown_products": data["unknown_products"], "fields": tune_fields(engine, data)}
+    out = {"unknown_products": data["unknown_products"], "k": k, "fields": tune_fields(engine, data, k)}
     if model:
-        out["model"] = finetune(engine, data, **kw)
-    out["fusion"] = tune_fusion(engine, data)
+        out["model"] = finetune(engine, data, k, **kw)
+    out["fusion"] = tune_fusion(engine, data, k)
     return out

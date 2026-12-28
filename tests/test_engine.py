@@ -205,3 +205,23 @@ def test_fusion_is_tuned_only_on_queries_the_model_never_saw(engine, monkeypatch
     ft.tune_fusion(engine, data)
     engine.plan.dense_weight = old
     assert seen and not set(seen) & set(data["train"]["query"])
+
+
+def test_learning_never_leaves_hybrid_search_behind_on_a_small_shop(catalogue):
+    """Every weight ties at recall@100 here; that once switched a perfect model off."""
+    from atlas_rs import Atlas
+    shop = Atlas.build(catalogue, offline=True)
+    all_labels = pd.DataFrame(labels(shop.engine))
+    test = all_labels.sample(frac=0.2, random_state=0)
+    before = shop.evaluate(test, k=5).recall
+    report = shop.learn(all_labels.drop(test.index), epochs=30, bs=64)
+    after = shop.evaluate(test, k=5).recall
+    assert report["k"] == 9 and report["fusion"]["dense_weight"] >= 1
+    assert after["dense"] > before["dense"] and after["hybrid"] > before["hybrid"] + 0.2
+
+
+def test_same_data_gives_the_same_index(catalogue):
+    plan = advise(profile(catalogue), Constraints(offline=True))
+    a, b = (Engine.build(catalogue.head(200), plan) for _ in range(2))
+    assert a.model.tok.get_vocab() == b.model.tok.get_vocab()
+    assert np.array_equal(a.vectors.full, b.vectors.full)

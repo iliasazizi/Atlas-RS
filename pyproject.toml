@@ -4,32 +4,64 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "atlas-rs"
-version = "0.2.0"
-description = "Product search and recommendation over any catalogue, with an advisor, 1-bit RaBitQ and an agent interface"
+dynamic = ["version"]
+description = "Product search and recommendation over any catalogue: hybrid search, 1-bit RaBitQ, fine-tuning and an interface for AI agents"
+readme = "README.md"
 requires-python = ">=3.10"
 license = "MIT"
+license-files = ["LICENSE"]
 authors = [{ name = "Ilias Azizi" }]
-dependencies = ["numpy", "pandas", "pyarrow", "torch", "tokenizers", "faiss-cpu>=1.13", "pydantic>=2", "sqlalchemy>=2", "httpx", "fastapi", "uvicorn", "mcp>=2"]
+keywords = ["search", "recommendation", "e-commerce", "vector-search", "rabitq", "bm25", "embeddings", "mcp"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Science/Research",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+  "Topic :: Text Processing :: Indexing",
+]
+dependencies = ["faiss-cpu>=1.13", "numpy", "pandas>=2", "pyarrow", "pydantic>=2", "tokenizers", "torch>=2.1"]
+
+[project.urls]
+Repository = "https://github.com/iliasazizi/atlas-rs"
+Issues = "https://github.com/iliasazizi/atlas-rs/issues"
+Changelog = "https://github.com/iliasazizi/atlas-rs/blob/main/CHANGELOG.md"
 
 [project.scripts]
 atlas = "atlas_rs.cli:main"
 
 [project.optional-dependencies]
 hub = ["sentence-transformers>=5", "datasets", "accelerate"]
+sql = ["sqlalchemy>=2"]
+server = ["fastapi", "uvicorn", "httpx"]
+agent = ["mcp>=2"]
 ui = ["gradio"]
-benchmark = ["bm25s", "lightgbm", "scikit-learn", "matplotlib"]
-llm = ["transformers>=4.51", "peft", "accelerate"]
-dev = ["pytest", "ruff"]
+all = ["atlas-rs[hub,sql,server,agent,ui]"]
+research = ["atlas-rs[hub]", "bm25s", "lightgbm", "matplotlib", "peft", "scikit-learn", "transformers>=4.51"]
+docs = ["mkdocs-material", "mkdocstrings[python]"]
+dev = ["atlas-rs[sql,server,agent]", "pytest", "ruff"]
+
+[tool.setuptools.dynamic]
+version = { attr = "atlas_rs.__version__" }
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.setuptools.package-data]
-atlas_rs = ["atlas-client.js"]
+atlas_rs = ["atlas-client.js", "py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
 
 [tool.ruff]
 line-length = 120
+target-version = "py310"
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B"]
 ignore = ["B023", "B905"]
+
+[tool.ruff.lint.per-file-ignores]
+"src/atlas_rs/{agent,api}.py" = ["E402"]  # they first check that their extra is installed

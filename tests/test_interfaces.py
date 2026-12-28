@@ -9,7 +9,7 @@ from fastapi.testclient import TestClient
 
 from atlas_rs.agent import create_agent_server
 from atlas_rs.api import create_app
-from atlas_rs.client import export
+from atlas_rs.browser import export
 from atlas_rs.service import Service
 
 ADMIN = {"Authorization": "Bearer secret"}

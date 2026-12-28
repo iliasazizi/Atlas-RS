@@ -8,6 +8,10 @@ import base64
 import functools
 from typing import Any
 
+from ._extras import need
+
+need("mcp.server.mcpserver", "agent")
+
 from mcp.server.mcpserver import MCPServer
 from mcp.server.mcpserver.exceptions import ToolError
 from pydantic import BaseModel, Field
